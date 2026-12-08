@@ -9,6 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { adminDepartmentsQuery, adminProductsQuery, adminShopSettingsQuery } from "@/lib/admin-data";
 import { isStoredFile } from "@/lib/catalog";
+import { uploadVideoToR2 } from "@/lib/photo-upload";
 import { useSignedLinks, VIDEO_BUCKET } from "@/lib/product-images";
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
@@ -75,12 +76,7 @@ function ShopVideoSettings() {
   const replace = useMutation({
     mutationFn: async (file: File | null) => {
       let video: string | null = null;
-      if (file) {
-        const ext = file.name.split(".").pop()?.toLowerCase() || "mp4";
-        video = `shop-video-${crypto.randomUUID()}.${ext}`;
-        const up = await supabase.storage.from(VIDEO_BUCKET).upload(video, file, { contentType: file.type });
-        if (up.error) throw up.error;
-      }
+      if (file) video = await uploadVideoToR2(file);
       const { error } = await supabase.from("shop_settings").upsert({ id: 1, video, updated_at: new Date().toISOString() });
       if (error) throw error;
       if (data.video && isStoredFile(data.video)) await supabase.storage.from(VIDEO_BUCKET).remove([data.video]);
@@ -101,8 +97,8 @@ function ShopVideoSettings() {
       <p className="eyebrow text-gold">Shop video</p>
       <h1 className="mt-1 text-4xl font-bold">Your shop video</h1>
       <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-        One video for the whole shop. It pops up in the corner when someone opens the shop, plays for a few seconds, hides,
-        pops up once more, then waits behind a "Watch our story" button.
+        One video for the whole shop, saved with your product photos on Cloudflare. It pops up in the corner when someone opens the shop,
+        plays for a few seconds, hides, pops up once more, then waits behind a "Watch our story" button.
       </p>
       <div className="mt-6 flex max-w-xl flex-wrap items-center gap-4 border border-border bg-card p-4">
         {data.video ? (
@@ -133,7 +129,7 @@ function ShopVideoSettings() {
 function VideoInput({ onPick, disabled }: { onPick: (f: File) => void; disabled: boolean }) {
   return (
     <input
-      type="file" accept="video/*" className="sr-only" aria-label="Shop video" disabled={disabled}
+      type="file" accept="video/mp4,video/quicktime" className="sr-only" aria-label="Shop video" disabled={disabled}
       onChange={(e) => {
         const f = e.target.files?.[0];
         e.target.value = "";

@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Cloudflare media: photos + shop video upload to R2 and display from Cloudflare; Supabase keeps products, orders, accounts and media references
+- [ ] Own database: switch shop data, accounts and media references to the user's own external database project; preserve existing shop content during migration
+- [ ] Cloudflare media: photos + shop video upload to R2 and display from Cloudflare; own database keeps products, orders, accounts and media references (blocked: Cloudflare token needs Workers R2 Storage Edit and R2 S3 credentials)
 - [ ] Testimonials: home section + share form (pending), admin page with Pending/Approved/Rejected tabs, pending badge
 - [ ] Subscribers: footer form + checkout opt-in, consent per channel, double opt-in confirm + one-click unsubscribe pages, admin page (search, filter, CSV, remove)
 - [ ] Campaigns: admin composer (type, subject, message, image, product links, end date), preview, test send, send to confirmed in batches, history; WhatsApp "Coming soon"

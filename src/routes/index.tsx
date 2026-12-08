@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { formatRand, needsSize, visibleProducts, type Filter, type Product } from "@/lib/catalog";
 import { ProductDialog } from "@/components/shop/product-dialog";
+import { ShopVideo } from "@/components/shop/shop-video";
 import { SubscribeForm, subscribe, subscribeMessage } from "@/components/shop/subscribe-form";
 import { Testimonials } from "@/components/shop/testimonials";
 import { useProductImages } from "@/lib/product-images";
@@ -403,6 +404,8 @@ function Shop() {
         </p>
         <Link to="/admin" className="mt-4 inline-block text-xs text-muted-foreground underline-offset-4 hover:underline">Owner sign in</Link>
       </footer>
+
+      {data.shopVideo && <ShopVideo src={data.shopVideo} />}
 
       <ProductDialog product={viewing} mainImage={viewing ? images[viewing.id] : undefined} onClose={() => setViewing(null)} onAdd={add} />
 

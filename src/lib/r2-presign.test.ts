@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { photoExtension } from "./photo-host";
+import { photoExtension, videoExtension } from "./photo-host";
 import { presignR2Put, r2ConfigFromEnv } from "./r2-presign";
 
 const env = {
@@ -46,5 +46,12 @@ describe("R2 upload links", () => {
     expect(photoExtension("image/webp")).toBe("webp");
     expect(photoExtension("application/pdf")).toBeNull();
     expect(photoExtension("")).toBeNull();
+  });
+
+  it("accepts MP4 and MOV for the shop video, not arbitrary files", () => {
+    expect(videoExtension("video/mp4")).toBe("mp4");
+    expect(videoExtension("video/quicktime")).toBe("mov");
+    expect(videoExtension("video/webm")).toBeNull();
+    expect(videoExtension("application/pdf")).toBeNull();
   });
 });

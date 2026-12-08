@@ -74,7 +74,7 @@ export const getStorefront = createServerFn({ method: "GET" }).handler(async () 
     ...catalog,
     testimonials: reviews.data ?? [],
     /** The one shop video (not tied to a product), as a viewing link. */
-    shopVideo: videoPath ? ((isStoredFile(videoPath) ? videos.get(videoPath) : videoPath) ?? null) : null,
+    shopVideo: videoPath ? ((isStoredFile(videoPath) ? videos.get(videoPath) : resolvePhotoRef(videoPath)) ?? null) : null,
     // Shoppers get the viewing link instead of the storage path.
     products: catalog.products.map((p) => ({
       ...p,

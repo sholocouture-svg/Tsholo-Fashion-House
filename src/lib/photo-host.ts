@@ -47,3 +47,12 @@ const PHOTO_EXTENSIONS: Record<string, string> = {
 /** File ending for a photo type the shop accepts (JPG, PNG, WebP, GIF, AVIF), or null for anything else. */
 export const photoExtension = (contentType: string) =>
   PHOTO_EXTENSIONS[contentType.split(";")[0]!.trim().toLowerCase()] ?? null;
+
+const VIDEO_EXTENSIONS: Record<string, string> = {
+  "video/mp4": "mp4",
+  "video/quicktime": "mov",
+};
+
+/** File ending for the shop video (MP4 or MOV), or null for an unsupported type. */
+export const videoExtension = (contentType: string) =>
+  VIDEO_EXTENSIONS[contentType.split(";")[0]!.trim().toLowerCase()] ?? null;
