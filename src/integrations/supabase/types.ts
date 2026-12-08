@@ -24,7 +24,6 @@ export type Database = {
           request_id: number | null
           status: string
         }
-        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -72,7 +71,6 @@ export type Database = {
           subject: string
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string
@@ -118,7 +116,6 @@ export type Database = {
           label: string
           sort_order: number
         }
-        ComputedFields: never
         Insert: {
           enabled?: boolean
           id: string
@@ -139,7 +136,6 @@ export type Database = {
           id: number
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
           api_key: string
           id?: number
@@ -162,7 +158,6 @@ export type Database = {
           site_url: string
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
           id?: number
           provider?: string
@@ -190,7 +185,7 @@ export type Database = {
           customer_name: string
           email: string | null
           id: string
-          items: NonNullable<Json>
+          items: Json
           notes: string | null
           order_number: number
           phone: string
@@ -198,14 +193,13 @@ export type Database = {
           total: number
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
           address: string
           created_at?: string
           customer_name: string
           email?: string | null
           id?: string
-          items?: NonNullable<Json>
+          items?: Json
           notes?: string | null
           order_number?: number
           phone: string
@@ -219,7 +213,7 @@ export type Database = {
           customer_name?: string
           email?: string | null
           id?: string
-          items?: NonNullable<Json>
+          items?: Json
           notes?: string | null
           order_number?: number
           phone?: string
@@ -248,7 +242,6 @@ export type Database = {
           updated_at: string
           video: string | null
         }
-        ComputedFields: never
         Insert: {
           created_at?: string
           department: string
@@ -301,7 +294,6 @@ export type Database = {
           updated_at: string
           video: string | null
         }
-        ComputedFields: never
         Insert: {
           id?: number
           updated_at?: string
@@ -325,7 +317,6 @@ export type Database = {
           phone: string | null
           role_title: string
         }
-        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -367,7 +358,6 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
-        ComputedFields: never
         Insert: {
           confirm_sent_at?: string | null
           confirmed_at?: string | null
@@ -417,7 +407,6 @@ export type Database = {
           status: string
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -454,7 +443,6 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
-        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -476,8 +464,8 @@ export type Database = {
       confirm_subscription: { Args: { p_token: string }; Returns: Json }
       email_http_send: { Args: { p_body: Json }; Returns: number }
       email_request_result: { Args: { p_request_id: number }; Returns: Json }
-      email_status: { Args: Record<PropertyKey, never>; Returns: Json }
-      get_shop_video: { Args: Record<PropertyKey, never>; Returns: string }
+      email_status: { Args: never; Returns: Json }
+      get_shop_video: { Args: never; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -502,10 +490,7 @@ export type Database = {
         Returns: Json
       }
       refresh_campaign: { Args: { p_id: string }; Returns: Json }
-      resend_confirmations: {
-        Args: Record<PropertyKey, never>
-        Returns: number
-      }
+      resend_confirmations: { Args: never; Returns: number }
       send_campaign: {
         Args: { p_html: string; p_id: string; p_test?: boolean }
         Returns: Json

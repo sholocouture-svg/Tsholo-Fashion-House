@@ -1,7 +1,7 @@
 /**
  * Server-side helper that makes short-lived upload links for the Cloudflare R2 photo bucket.
  *
- * Settings (stored as server-only secrets, never with a VITE_ prefix):
+ * Settings (add these in Vercel > Project > Settings > Environment Variables, never with a VITE_ prefix):
  *   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
  */
 import { AwsClient } from "aws4fetch";
